@@ -93,6 +93,7 @@ rsync -a --delete --delete-excluded --include="/$release/***" --exclude='*' \
   "$stage/lib/modules/" "$dest/usr/lib/modules/"
 cp "$build_dir/arch/arm64/boot/Image" "$dest/boot/Image"
 cp "$build_dir/arch/arm64/boot/Image" "$dest/boot/KERNEL"
+cp "$source_dir/drivers/gpu/drm/panel/panel-thor-brightness-data.h" "$dest/backlight-lut.h"
 mkdir -p "$dest/boot/dtbs"
 cp "${paths[@]}" "$dest/boot/dtbs/"
 {
