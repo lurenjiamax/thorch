@@ -71,3 +71,19 @@ draining rather than disabling them or extending request timeouts.
 The related upstream error-handler fix `b52d695d0620` addresses another path;
 it is not a substitute for this clock-scaling fix. Post-fix hardware verification
 must repeat the reproducer and confirm worker progress and governor restoration.
+
+## Thor49 hardware verification — 2026-11-29
+
+Installed matching kernel and native headers, successfully built TME DKMS,
+validated the boot payload, and rebooted into `7.1.2-thorch49`.
+The standalone reproducer passed 600 seconds: 24,702 management queries,
+5,322 completed frequency-setting requests and 44,888,358,912 read bytes
+(fio error 0). Devfreq reported 5,325 total transitions after the run;
+`simple_ondemand` was restored and no worker PIDs remained.
+Evidence is in `artifacts/ufs-stall-20261129/ufs-repro-after49/`.
+
+This exceeds the Thor48 failure coverage (about 32 seconds, 1,301 queries,
+278 scaling requests), but does not prove all UFS races are absent. The run
+did not mount userdata or validate its encrypted filesystem/converter path.
+The boot journal also contains non-UFS SMMU, firmware, audio and USB errors;
+this result does not establish those unrelated paths as regression-free.
