@@ -9,10 +9,11 @@ a forced reboot; the script never reboots automatically. It reads the block
 device and health descriptors, without mounting it, writing it, or exporting
 partition contents.
 
-On Thor (SD root filesystem), run:
+The reproducer is a local diagnostic tool, not part of the repository or image.
+On the verified Thor device (SD root filesystem), its installed local copy is:
 
 ```sh
-sudo python3 scripts/reproduce-ufs-deadlock.py \
+sudo python3 /usr/local/libexec/thorch/reproduce-ufs-deadlock.py \
   --device /dev/sda17 \
   --host /sys/bus/platform/devices/1d84000.ufshc \
   --devfreq /sys/class/devfreq/1d84000.ufshc \
