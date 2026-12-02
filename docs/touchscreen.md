@@ -19,4 +19,6 @@ Installed kernel and matching headers on 2026-12-02; TME and dump-debug DKMS
 built successfully and the boot payload passed validation. After correcting a
 stale DTB in the initial build export, reboot confirmed `7.1.2-thorch50`, both
 controllers bound to `edt_ft5x06`, and absence of `no-regmap-bulk-read` in the
-live lower-screen node. Gesture and suspend/resume acceptance is still pending.
+live lower-screen node. The user subsequently tested this candidate and reported
+no issues. Exact gesture coverage and suspend/resume coverage were not recorded;
+latency improvement remains a theoretical estimate, not a measured result.
